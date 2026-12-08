@@ -49,6 +49,11 @@ jobs:
             [ "$WANT_LATEST" = "true" ] && echo "$repo:latest"
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
+      # Published for amd64 and arm64, so Apple Silicon (Colima, Docker
+      # Desktop, Podman machine) and arm64 Linux hosts run it natively.
+      - uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
         with:
@@ -60,6 +65,7 @@ jobs:
         with:
           context: .
           file: services/phlo-observer/Dockerfile
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           build-args: VCS_REF=${{ github.sha }}

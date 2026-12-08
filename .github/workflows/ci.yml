@@ -105,8 +105,18 @@ jobs:
       - run: uv build --all-packages --out-dir dist
 
   docker-observer:
-    name: observer image build + smoke
-    runs-on: ubuntu-latest
+    name: observer image build + smoke (${{ matrix.arch }})
+    # The image ships for amd64 and arm64 (Apple Silicon hosts run arm64
+    # containers), so both are built and smoke-tested on native runners.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
     needs: quality
     steps:
       - uses: actions/checkout@v4
