@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # phlo-observer — multi-stage, non-root, no build toolchain in the final image.
 
-FROM python:3.12-slim AS build
+FROM python:3.15-slim AS build
 
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
 COPY --from=ghcr.io/astral-sh/uv:0.13.13 /uv /uvx /usr/local/bin/
@@ -14,7 +14,7 @@ COPY packages/phlo-observe-sdk ./packages/phlo-observe-sdk
 COPY services/phlo-observer ./services/phlo-observer
 RUN uv sync --all-packages --frozen --no-dev --no-editable
 
-FROM python:3.12-slim AS runtime
+FROM python:3.15-slim AS runtime
 
 ARG VCS_REF=unknown
 ARG VERSION=dev
