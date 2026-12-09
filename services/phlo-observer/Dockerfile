@@ -4,7 +4,7 @@
 FROM python:3.12-slim AS build
 
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
-COPY --from=ghcr.io/astral-sh/uv:0.12.1 /uv /uvx /usr/local/bin/
+COPY --from=ghcr.io/astral-sh/uv:0.13.13 /uv /uvx /usr/local/bin/
 
 WORKDIR /workspace
 COPY pyproject.toml uv.lock ./
