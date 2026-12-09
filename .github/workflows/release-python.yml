@@ -31,7 +31,7 @@ jobs:
       publish_phlo_observe_query: ${{ steps.packages.outputs.phlo_observe_query }}
       publish_phlo_observe: ${{ steps.packages.outputs.phlo_observe }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -134,7 +134,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: jdx/mise-action@v2
       - name: Build publishable packages
         run: |
