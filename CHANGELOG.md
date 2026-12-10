@@ -1,5 +1,21 @@
 # Changelog
 
+## [2 packages] - 2026-12-10
+
+### Added
+- phlo-observe: report the stage that failed a run and each event's parent span ([#37](https://github.com/phlohouse/phlo-observe/issues/37))
+- phlo-observer: report the stage that failed a run and each event's parent span ([#37](https://github.com/phlohouse/phlo-observe/issues/37))
+
+### Fixed
+- phlo-observer: name the same failure as the cause and the failed stage ([#41](https://github.com/phlohouse/phlo-observe/issues/41))
+
+### Contributors
+Thanks to our contributors for this release:
+- @iamgp (4 commits)
+
+---
+Full Changelog: https://github.com/phlohouse/phlo-observe/compare/phlo-observer/v0.2.3...v0.3.0
+
 ## [4 packages] - 2026-09-22
 
 ### Added
