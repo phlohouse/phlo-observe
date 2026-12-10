@@ -185,6 +185,34 @@ class TestRunEndpoints:
         assert by_event["pipeline.stage"]["summary"] == "vendor API refused the connection"
         assert by_event["pipeline.step"]["correlation"]["parent_span_id"] is None
 
+    async def test_v2_investigate_cause_and_failed_stage_name_the_same_event(
+        self, client: Any
+    ) -> None:
+        """Regression: with several failures, both point at the same one."""
+        events = []
+        for second, message in ((1, "first attempt timed out"), (2, "second attempt refused")):
+            events.append(
+                _event(
+                    event="pipeline.stage",
+                    run_id="retry-run",
+                    outcome="failure",
+                    error={"message": message},
+                    attributes={"stage": "extract"},
+                    observed_at=f"2025-01-01T00:00:0{second}Z",
+                )
+            )
+        events.append(
+            _event(run_id="retry-run", outcome="failure", observed_at="2025-01-01T00:00:03Z")
+        )
+        await _post(client, events)
+
+        body = (await client.get("/v2/runs/retry-run/investigate")).json()
+        failed = body["failure"]["failed_stage"]
+        cause = body["candidate_causes"][0]
+        assert failed["error"]["message"] == "second attempt refused"
+        assert cause["evidence"] == [failed["event_id"]]
+        assert "second attempt refused" in cause["detail"]
+
     async def test_v2_investigate_truncated_only_beyond_cap(
         self, client: Any, monkeypatch: Any
     ) -> None:
