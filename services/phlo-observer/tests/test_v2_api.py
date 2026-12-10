@@ -148,6 +148,43 @@ class TestRunEndpoints:
         assert body["candidate_causes"]
         assert body["evidence"]
 
+    async def test_v2_investigate_failed_stage_carries_the_root_error(self, client: Any) -> None:
+        """The run verdict has no error; the stage that raised does."""
+        stage = _event(
+            event="pipeline.stage",
+            run_id="root-run",
+            outcome="failure",
+            error={"message": "vendor API refused the connection"},
+            attributes={"stage": "extract"},
+            observed_at="2025-01-01T00:00:01Z",
+        )
+        stage["correlation"].update(span_id="aaaa000000000001", parent_span_id="bbbb000000000002")
+        step = _event(
+            event="pipeline.step",
+            run_id="root-run",
+            outcome="failure",
+            error={"message": "vendor API refused the connection"},
+            observed_at="2025-01-01T00:00:02Z",
+        )
+        step["correlation"]["span_id"] = "bbbb000000000002"
+        verdict = _event(run_id="root-run", outcome="failure", observed_at="2025-01-01T00:00:03Z")
+        await _post(client, [stage, step, verdict])
+
+        body = (await client.get("/v2/runs/root-run/investigate")).json()
+        failed = body["failure"]["failed_stage"]
+        assert failed["event"] == "pipeline.stage"
+        assert failed["stage"] == "extract"
+        assert failed["error"]["message"] == "vendor API refused the connection"
+        assert "vendor API refused" in body["candidate_causes"][0]["detail"]
+
+        # The timeline gives a client what it needs to rebuild the tree.
+        steps = (await client.get("/v1/runs/root-run/timeline")).json()["steps"]
+        by_event = {item["event"]: item for item in steps}
+        assert by_event["pipeline.stage"]["correlation"]["parent_span_id"] == "bbbb000000000002"
+        assert by_event["pipeline.stage"]["label"] == "Stage"
+        assert by_event["pipeline.stage"]["summary"] == "vendor API refused the connection"
+        assert by_event["pipeline.step"]["correlation"]["parent_span_id"] is None
+
     async def test_v2_investigate_truncated_only_beyond_cap(
         self, client: Any, monkeypatch: Any
     ) -> None:

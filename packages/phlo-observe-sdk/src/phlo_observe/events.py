@@ -13,6 +13,7 @@ APPLICATION_LOG = "application.log"
 
 PIPELINE_RUN = "pipeline.run"
 PIPELINE_STEP = "pipeline.step"
+PIPELINE_STAGE = "pipeline.stage"
 
 ASSET_MATERIALIZE = "asset.materialize"
 

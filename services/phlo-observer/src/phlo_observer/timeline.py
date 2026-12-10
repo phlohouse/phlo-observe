@@ -23,6 +23,7 @@ _PHASE_BY_EVENT_PREFIX = {
 _LABELS = {
     "pipeline.run": "Run",
     "pipeline.step": "Step",
+    "pipeline.stage": "Stage",
     "ingestion.load": "Ingest",
     "ingestion.extract": "Extract",
     "asset.materialize": "Materialize",
@@ -84,6 +85,8 @@ def _summary_for(row: Event) -> str | None:
         return row.asset_key
     if name == "pipeline.step":
         return attrs.get("step_key")
+    if name == "pipeline.stage":
+        return attrs.get("stage")
     if name == "pipeline.run":
         return attrs.get("job") or row.job_id
     if row.asset_key:
@@ -91,6 +94,17 @@ def _summary_for(row: Event) -> str | None:
     if row.table_name:
         return row.table_name
     return None
+
+
+def _parent_span_id(row: Event) -> str | None:
+    """The span an operation ran inside, kept in the stored envelope.
+
+    With ``span_id`` this is what lets a client rebuild the run as a tree:
+    an operation hangs under its parent span, a point event under its own.
+    """
+    correlation = (row.payload or {}).get("correlation") if isinstance(row.payload, dict) else None
+    value = correlation.get("parent_span_id") if isinstance(correlation, dict) else None
+    return str(value) if value else None
 
 
 def _event_summary(row: Event) -> dict[str, Any]:
@@ -108,6 +122,7 @@ def _event_summary(row: Event) -> dict[str, Any]:
         "correlation": {
             "trace_id": row.trace_id,
             "span_id": row.span_id,
+            "parent_span_id": _parent_span_id(row),
             "asset_key": row.asset_key,
             "partition_key": row.partition_key,
             "branch": row.branch,
