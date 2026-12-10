@@ -28,6 +28,13 @@ _CHANGE_CATEGORIES = {"infrastructure", "storage"}
 _CHANGE_VERBS = {"deploy", "commit", "create", "migrate", "release", "upgrade"}
 
 
+def _parent_span_id(row: Event) -> str | None:
+    """The span an operation ran inside, kept in the stored envelope."""
+    correlation = (row.payload or {}).get("correlation") if isinstance(row.payload, dict) else None
+    value = correlation.get("parent_span_id") if isinstance(correlation, dict) else None
+    return str(value) if value else None
+
+
 def _event_json(row: Event) -> dict[str, Any]:
     return {
         "event_id": str(row.event_id),
@@ -45,6 +52,8 @@ def _event_json(row: Event) -> dict[str, Any]:
             "table": row.table_name,
             "branch": row.branch,
             "trace_id": row.trace_id,
+            "span_id": row.span_id,
+            "parent_span_id": _parent_span_id(row),
         },
         "entities": row.entities or {},
         "tags": row.tags or {},
@@ -497,17 +506,7 @@ async def investigation_bundle(session: AsyncSession, run_id: str) -> dict[str, 
         "run_id": run_id,
         "run": _run_json(run),
         "failure": {
-            "failed_stage": next(
-                (
-                    {
-                        "event": e.event,
-                        "error": e.error,
-                        "observed_at": _fmt(e.observed_at),
-                    }
-                    for e in reversed(failures)
-                ),
-                None,
-            ),
+            "failed_stage": _failed_stage(failures),
             "count": len(failures),
         },
         "timeline": [_event_json(e) for e in events],
@@ -521,11 +520,38 @@ async def investigation_bundle(session: AsyncSession, run_id: str) -> dict[str, 
     }
 
 
+def _has_error(event: Event) -> bool:
+    return isinstance(event.error, dict) and bool(event.error.get("message"))
+
+
+def _failed_stage(failures: list[Event]) -> dict[str, Any] | None:
+    """The failure that explains the run, with its error.
+
+    A run's last failure event is usually the run verdict itself, which
+    carries no error. The stage that raised does, so prefer, in order: the
+    last failed ``pipeline.stage`` with an error, the last failure of any kind
+    with an error, then the last failure.
+    """
+    if not failures:
+        return None
+    with_error = [e for e in failures if _has_error(e)]
+    stages = [e for e in with_error if e.event == "pipeline.stage"]
+    chosen = (stages or with_error or failures)[-1]
+    return {
+        "event": chosen.event,
+        "event_id": str(chosen.event_id),
+        "stage": (chosen.attributes or {}).get("stage"),
+        "span_id": chosen.span_id,
+        "error": chosen.error,
+        "observed_at": _fmt(chosen.observed_at),
+    }
+
+
 def _candidate_causes(failures: list[Event], changes: dict[str, Any]) -> list[dict[str, Any]]:
     """Ranked hypotheses with evidence refs — never invented causal links."""
     causes: list[dict[str, Any]] = []
     if failures:
-        first = failures[0]
+        first = next((e for e in failures if _has_error(e)), failures[0])
         causes.append(
             {
                 "hypothesis": "direct_failure",
