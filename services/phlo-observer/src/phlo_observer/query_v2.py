@@ -524,8 +524,8 @@ def _has_error(event: Event) -> bool:
     return isinstance(event.error, dict) and bool(event.error.get("message"))
 
 
-def _failed_stage(failures: list[Event]) -> dict[str, Any] | None:
-    """The failure that explains the run, with its error.
+def _explaining_failure(failures: list[Event]) -> Event | None:
+    """The failure that explains the run.
 
     A run's last failure event is usually the run verdict itself, which
     carries no error. The stage that raised does, so prefer, in order: the
@@ -536,7 +536,14 @@ def _failed_stage(failures: list[Event]) -> dict[str, Any] | None:
         return None
     with_error = [e for e in failures if _has_error(e)]
     stages = [e for e in with_error if e.event == "pipeline.stage"]
-    chosen = (stages or with_error or failures)[-1]
+    return (stages or with_error or failures)[-1]
+
+
+def _failed_stage(failures: list[Event]) -> dict[str, Any] | None:
+    """The explaining failure, with its error."""
+    chosen = _explaining_failure(failures)
+    if chosen is None:
+        return None
     return {
         "event": chosen.event,
         "event_id": str(chosen.event_id),
@@ -550,13 +557,13 @@ def _failed_stage(failures: list[Event]) -> dict[str, Any] | None:
 def _candidate_causes(failures: list[Event], changes: dict[str, Any]) -> list[dict[str, Any]]:
     """Ranked hypotheses with evidence refs — never invented causal links."""
     causes: list[dict[str, Any]] = []
-    if failures:
-        first = next((e for e in failures if _has_error(e)), failures[0])
+    direct = _explaining_failure(failures)
+    if direct is not None:
         causes.append(
             {
                 "hypothesis": "direct_failure",
-                "detail": f"{first.event}: {(first.error or {}).get('message', 'unknown error')}",
-                "evidence": [str(first.event_id)],
+                "detail": f"{direct.event}: {(direct.error or {}).get('message', 'unknown error')}",
+                "evidence": [str(direct.event_id)],
             }
         )
     causes.extend(
