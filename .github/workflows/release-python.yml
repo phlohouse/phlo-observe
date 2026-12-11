@@ -70,7 +70,7 @@ jobs:
           }
           echo "phlo_observe_core=$(selected phlo-observe-core)" >> "$GITHUB_OUTPUT"
           echo "phlo_observe_query=$(selected phlo-observe-query)" >> "$GITHUB_OUTPUT"
-          echo "phlo_observe=$(selected phlo-observe)" >> "$GITHUB_OUTPUT"
+          echo "phlo_observe=$(selected phlo-observe-sdk)" >> "$GITHUB_OUTPUT"
 
       - name: Tag merged release PR
         if: steps.check.outputs.mode == 'tag'
@@ -140,12 +140,12 @@ jobs:
         run: |
           uv build --package phlo-observe-core --out-dir dist/phlo-observe-core
           uv build --package phlo-observe-query --out-dir dist/phlo-observe-query
-          uv build --package phlo-observe --out-dir dist/phlo-observe
+          uv build --package phlo-observe-sdk --out-dir dist/phlo-observe-sdk
       - name: Verify distribution metadata
         run: |
           uvx --from twine twine check dist/phlo-observe-core/*
           uvx --from twine twine check dist/phlo-observe-query/*
-          uvx --from twine twine check dist/phlo-observe/*
+          uvx --from twine twine check dist/phlo-observe-sdk/*
       - uses: actions/upload-artifact@v4
         with:
           name: phlo-observe-core-dist
@@ -160,8 +160,8 @@ jobs:
           retention-days: 1
       - uses: actions/upload-artifact@v4
         with:
-          name: phlo-observe-dist
-          path: dist/phlo-observe
+          name: phlo-observe-sdk-dist
+          path: dist/phlo-observe-sdk
           if-no-files-found: error
           retention-days: 1
 
@@ -206,20 +206,20 @@ jobs:
           packages-dir: dist
 
   publish-phlo-observe:
-    name: publish phlo-observe to PyPI
+    name: publish phlo-observe-sdk to PyPI
     runs-on: ubuntu-latest
     needs: [release, build-python]
     if: needs.release.outputs.publish_phlo_observe == 'true'
     environment:
       name: pypi-sdk
-      url: https://pypi.org/p/phlo-observe
+      url: https://pypi.org/p/phlo-observe-sdk
     permissions:
       contents: read
       id-token: write
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: phlo-observe-dist
+          name: phlo-observe-sdk-dist
           path: dist
       - uses: pypa/gh-action-pypi-publish@release/v1
         with:

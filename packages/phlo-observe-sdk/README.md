@@ -1,4 +1,4 @@
-# phlo-observe
+# phlo-observe-sdk
 
 Phlo-specific observability SDK built on `phlo-observe-core`: domain contexts
 (run, asset, WAP branch, table/snapshot), typed event attributes, and

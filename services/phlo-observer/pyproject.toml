@@ -5,7 +5,7 @@ requires = ["uv_build>=0.13,<0.14"]
 [project]
 dependencies = [
     "phlo-observe-core[otlp]",
-    "phlo-observe",
+    "phlo-observe-sdk",
     "fastapi>=0.115",
     "uvicorn>=0.30",
     "pydantic>=2.8",
@@ -37,7 +37,7 @@ phlo-observer = "phlo_observer.cli:main"
 module-name = "phlo_observer"
 module-root = "src"
 
-[tool.uv.sources.phlo-observe]
+[tool.uv.sources.phlo-observe-sdk]
 workspace = true
 
 [tool.uv.sources.phlo-observe-core]

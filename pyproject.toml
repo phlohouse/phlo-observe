@@ -29,7 +29,7 @@ members = ["packages/*", "services/*"]
 [tool.uv.sources]
 phlo-observe-core = { workspace = true }
 phlo-observe-query = { workspace = true }
-phlo-observe = { workspace = true }
+phlo-observe-sdk = { workspace = true }
 phlo-observer = { workspace = true }
 
 [tool.ruff]

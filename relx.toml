@@ -34,7 +34,7 @@ legacy_releases = []
 # PyPI distribution names now use the phlo-observe namespace. ReleaseX derives
 # tag identity from these names, so the renamed packages begin a new tag series;
 # existing observe-core/v* and observe-query/v* tags remain historical releases.
-first_release_packages = ["phlo-observe-core", "phlo-observe-query", "phlo-observe", "phlo-observer"]
+first_release_packages = ["phlo-observe-core", "phlo-observe-query", "phlo-observe-sdk", "phlo-observer"]
 
 [changelog]
 contributors = true

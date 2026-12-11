@@ -5,7 +5,7 @@ A coherent observability system for Phlo and related Python applications.
 The system has four components:
 
 - **`phlo-observe-core`** — generic wide-event observability, context propagation, structured errors, buffering, redaction, sampling and drains.
-- **`phlo-observe`** — Phlo-specific contexts and integrations for Dagster, dbt, DLT, Pandera, WAP, Iceberg/Nessie and Trino.
+- **`phlo-observe-sdk`** — Phlo-specific contexts and integrations for Dagster, dbt, DLT, Pandera, WAP, Iceberg/Nessie and Trino.
 - **`phlo-observe-query`** — read-only query client and agent tools for investigation.
 - **`phlo-observer`** — central ingestion, normalization, correlation, persistence and query service for Observatory and downstream telemetry systems.
 

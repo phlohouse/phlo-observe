@@ -47,7 +47,7 @@ Tests skip cleanly when Postgres is unreachable.
 ReleaseX opens a release PR for changed workspace packages. Merging that PR
 creates package tags and GitHub Releases. The same run builds and checks the
 three public distributions (`phlo-observe-core`, `phlo-observe-query`, and
-`phlo-observe`) before publishing only the packages selected in the release
+`phlo-observe-sdk`) before publishing only the packages selected in the release
 manifest. The observer service is released as its existing container image and
 is never uploaded to PyPI.
 

@@ -11,10 +11,10 @@ resolution-markers = [
 
 [manifest]
 members = [
-    "phlo-observe",
     "phlo-observe-core",
     "phlo-observe-dev",
     "phlo-observe-query",
+    "phlo-observe-sdk",
     "phlo-observer",
 ]
 
@@ -1303,49 +1303,6 @@ wheels = [
 ]
 
 [[package]]
-name = "phlo-observe"
-version = "0.2.3"
-source = { editable = "packages/phlo-observe-sdk" }
-dependencies = [
-    { name = "phlo-observe-core" },
-    { name = "phlo-observe-query" },
-    { name = "pydantic" },
-]
-
-[package.optional-dependencies]
-all = [
-    { name = "dagster" },
-    { name = "dlt" },
-    { name = "pandera" },
-    { name = "trino" },
-]
-dagster = [
-    { name = "dagster" },
-]
-dlt = [
-    { name = "dlt" },
-]
-pandera = [
-    { name = "pandera" },
-]
-trino = [
-    { name = "trino" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "dagster", marker = "extra == 'dagster'", specifier = ">=1.8" },
-    { name = "dlt", marker = "extra == 'dlt'", specifier = ">=1.0" },
-    { name = "pandera", marker = "extra == 'pandera'", specifier = ">=0.20" },
-    { name = "phlo-observe", extras = ["dagster", "dbt", "dlt", "pandera", "trino"], marker = "extra == 'all'", editable = "packages/phlo-observe-sdk" },
-    { name = "phlo-observe-core", editable = "packages/observe-core" },
-    { name = "phlo-observe-query", editable = "packages/observe-query" },
-    { name = "pydantic", specifier = ">=2.8" },
-    { name = "trino", marker = "extra == 'trino'", specifier = ">=0.330" },
-]
-provides-extras = ["all", "dagster", "dbt", "dlt", "pandera", "trino"]
-
-[[package]]
 name = "phlo-observe-core"
 version = "0.4.0"
 source = { editable = "packages/observe-core" }
@@ -1431,6 +1388,49 @@ requires-dist = [
 ]
 
 [[package]]
+name = "phlo-observe-sdk"
+version = "0.2.3"
+source = { editable = "packages/phlo-observe-sdk" }
+dependencies = [
+    { name = "phlo-observe-core" },
+    { name = "phlo-observe-query" },
+    { name = "pydantic" },
+]
+
+[package.optional-dependencies]
+all = [
+    { name = "dagster" },
+    { name = "dlt" },
+    { name = "pandera" },
+    { name = "trino" },
+]
+dagster = [
+    { name = "dagster" },
+]
+dlt = [
+    { name = "dlt" },
+]
+pandera = [
+    { name = "pandera" },
+]
+trino = [
+    { name = "trino" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "dagster", marker = "extra == 'dagster'", specifier = ">=1.8" },
+    { name = "dlt", marker = "extra == 'dlt'", specifier = ">=1.0" },
+    { name = "pandera", marker = "extra == 'pandera'", specifier = ">=0.20" },
+    { name = "phlo-observe-core", editable = "packages/observe-core" },
+    { name = "phlo-observe-query", editable = "packages/observe-query" },
+    { name = "phlo-observe-sdk", extras = ["dagster", "dbt", "dlt", "pandera", "trino"], marker = "extra == 'all'", editable = "packages/phlo-observe-sdk" },
+    { name = "pydantic", specifier = ">=2.8" },
+    { name = "trino", marker = "extra == 'trino'", specifier = ">=0.330" },
+]
+provides-extras = ["all", "dagster", "dbt", "dlt", "pandera", "trino"]
+
+[[package]]
 name = "phlo-observer"
 version = "0.2.3"
 source = { editable = "services/phlo-observer" }
@@ -1440,8 +1440,8 @@ dependencies = [
     { name = "fastapi" },
     { name = "httpx" },
     { name = "orjson" },
-    { name = "phlo-observe" },
     { name = "phlo-observe-core", extra = ["otlp"] },
+    { name = "phlo-observe-sdk" },
     { name = "prometheus-client" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
@@ -1457,8 +1457,8 @@ requires-dist = [
     { name = "fastapi", specifier = ">=0.115" },
     { name = "httpx", specifier = ">=0.27" },
     { name = "orjson", specifier = ">=3.10" },
-    { name = "phlo-observe", editable = "packages/phlo-observe-sdk" },
     { name = "phlo-observe-core", extras = ["otlp"], editable = "packages/observe-core" },
+    { name = "phlo-observe-sdk", editable = "packages/phlo-observe-sdk" },
     { name = "prometheus-client", specifier = ">=0.20" },
     { name = "pydantic", specifier = ">=2.8" },
     { name = "pydantic-settings", specifier = ">=2.4" },
