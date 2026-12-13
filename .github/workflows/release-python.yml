@@ -146,19 +146,19 @@ jobs:
           uvx --from twine twine check dist/phlo-observe-core/*
           uvx --from twine twine check dist/phlo-observe-query/*
           uvx --from twine twine check dist/phlo-observe/*
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: phlo-observe-core-dist
           path: dist/phlo-observe-core
           if-no-files-found: error
           retention-days: 1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: phlo-observe-query-dist
           path: dist/phlo-observe-query
           if-no-files-found: error
           retention-days: 1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: phlo-observe-dist
           path: dist/phlo-observe
