@@ -59,7 +59,9 @@ configure(
 
 `phlo_observe.integrations.trino` sanitizes query text (literals stripped,
 hashed) so queries are identifiable without exfiltrating data. Client-side
-only; the observer receives the resulting canonical events.
+only; the observer receives the resulting canonical events. The integration
+reads the client's result objects without importing `trino`, so the `trino`
+extra installs nothing: bring your own `trino` client.
 
 ## Iceberg / Nessie / WAP
 
@@ -71,7 +73,8 @@ correlated on `branch` and `snapshot_id`.
 
 `integrations.dlt` wraps pipeline run events; `integrations.pandera` maps
 schema-validation failures to `quality.validate` events with structured
-errors.
+errors. The dlt integration duck-types the `LoadInfo` that `pipeline.run()`
+returns, so the `dlt` extra installs nothing: bring your own `dlt`.
 
 ## OTel Collector
 
