@@ -28,9 +28,9 @@ from collections.abc import AsyncIterator
 from typing import Any
 
 import observe_core
-import orjson
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response, status
 from fastapi.responses import JSONResponse
+from observe_core.serialization import loads
 from observe_core.timestamps import utcnow
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from sqlalchemy import select, text
@@ -244,8 +244,8 @@ def create_app(settings: ObserverSettings | None = None) -> FastAPI:
         ``max_body_bytes`` — the middleware only checks the declared size.
         """
         try:
-            body = orjson.loads(await _body(request))
-        except orjson.JSONDecodeError as exc:
+            body = loads(await _body(request))
+        except ValueError as exc:
             raise _http_error(400, f"invalid JSON body: {exc}") from exc
         if not isinstance(body, dict):
             raise _http_error(400, "JSON body must be an object")

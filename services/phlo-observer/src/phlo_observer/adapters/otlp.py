@@ -27,7 +27,6 @@ import datetime as dt
 import re
 from typing import Any
 
-import orjson
 from observe_core.ids import new_event_id
 from observe_core.models import (
     CORRELATION_KEYS,
@@ -37,6 +36,7 @@ from observe_core.models import (
     ServiceInfo,
     SourceInfo,
 )
+from observe_core.serialization import loads
 from observe_core.timestamps import parse_rfc3339, utcnow
 
 from phlo_observer.adapters.base import (
@@ -135,8 +135,8 @@ def _json_section(value: Any) -> Any:
     if not isinstance(value, str):
         return None
     try:
-        return orjson.loads(value)
-    except orjson.JSONDecodeError:
+        return loads(value)
+    except ValueError:
         return None
 
 

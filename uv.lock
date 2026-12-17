@@ -1,11 +1,11 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten'",
-    "(python_full_version >= '3.14' and platform_python_implementation == 'PyPy') or (python_full_version >= '3.14' and sys_platform == 'emscripten')",
+    "python_full_version >= '3.14' and (platform_python_implementation == 'PyPy' or sys_platform == 'emscripten')",
     "python_full_version == '3.13.*' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten'",
-    "(python_full_version == '3.13.*' and platform_python_implementation == 'PyPy') or (python_full_version == '3.13.*' and sys_platform == 'emscripten')",
+    "python_full_version == '3.13.*' and (platform_python_implementation == 'PyPy' or sys_platform == 'emscripten')",
     "python_full_version < '3.13'",
 ]
 
@@ -488,7 +488,7 @@ dependencies = [
     { name = "giturlparse" },
     { name = "humanize" },
     { name = "jsonpath-ng" },
-    { name = "orjson", marker = "(python_full_version >= '3.14' and platform_python_implementation == 'PyPy') or (python_full_version >= '3.14' and sys_platform == 'emscripten') or (platform_python_implementation != 'PyPy' and sys_platform != 'emscripten')" },
+    { name = "orjson", marker = "python_full_version >= '3.14' or (platform_python_implementation != 'PyPy' and sys_platform != 'emscripten')" },
     { name = "packaging" },
     { name = "pathvalidate" },
     { name = "pendulum" },
@@ -1351,7 +1351,6 @@ version = "0.4.0"
 source = { editable = "packages/observe-core" }
 dependencies = [
     { name = "httpx" },
-    { name = "orjson" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
 ]
@@ -1371,7 +1370,6 @@ requires-dist = [
     { name = "httpx", specifier = ">=0.27" },
     { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'otlp'", specifier = ">=1.27" },
     { name = "opentelemetry-sdk", marker = "extra == 'otlp'", specifier = ">=1.27" },
-    { name = "orjson", specifier = ">=3.10" },
     { name = "phlo-observe-core", extras = ["otlp"], marker = "extra == 'all'", editable = "packages/observe-core" },
     { name = "pydantic", specifier = ">=2.8" },
     { name = "pydantic-settings", specifier = ">=2.4" },
@@ -1387,7 +1385,6 @@ source = { virtual = "." }
 dev = [
     { name = "httpx" },
     { name = "jsonschema" },
-    { name = "orjson" },
     { name = "pydantic-settings" },
     { name = "pytest" },
     { name = "pytest-asyncio" },
@@ -1404,7 +1401,6 @@ dev = [
 dev = [
     { name = "httpx", specifier = ">=0.28" },
     { name = "jsonschema", specifier = ">=4.23" },
-    { name = "orjson", specifier = ">=3.10" },
     { name = "pydantic-settings", specifier = ">=2.6" },
     { name = "pytest", specifier = ">=8.3" },
     { name = "pytest-asyncio", specifier = ">=0.24" },
@@ -1439,7 +1435,6 @@ dependencies = [
     { name = "asyncpg" },
     { name = "fastapi" },
     { name = "httpx" },
-    { name = "orjson" },
     { name = "phlo-observe" },
     { name = "phlo-observe-core", extra = ["otlp"] },
     { name = "prometheus-client" },
@@ -1456,7 +1451,6 @@ requires-dist = [
     { name = "asyncpg", specifier = ">=0.29" },
     { name = "fastapi", specifier = ">=0.115" },
     { name = "httpx", specifier = ">=0.27" },
-    { name = "orjson", specifier = ">=3.10" },
     { name = "phlo-observe", editable = "packages/phlo-observe-sdk" },
     { name = "phlo-observe-core", extras = ["otlp"], editable = "packages/observe-core" },
     { name = "prometheus-client", specifier = ">=0.20" },

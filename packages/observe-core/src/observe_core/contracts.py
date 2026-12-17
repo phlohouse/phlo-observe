@@ -32,8 +32,9 @@ import types
 import typing
 from typing import Annotated, Any, ClassVar, Literal, get_args, get_origin, get_type_hints
 
-import orjson
 from pydantic import BaseModel, ConfigDict
+
+from observe_core.serialization import dumps
 
 ValidationMode = Literal["off", "warn", "strict"]
 
@@ -115,7 +116,7 @@ class ContractSpec:
     @property
     def schema_hash(self) -> str:
         """Reproducible content hash over the JSON Schema representation."""
-        canonical = orjson.dumps(self.json_schema(), option=orjson.OPT_SORT_KEYS)
+        canonical = dumps(self.json_schema(), sort_keys=True)
         return hashlib.sha256(canonical).hexdigest()
 
     @property

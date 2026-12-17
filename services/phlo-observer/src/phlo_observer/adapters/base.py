@@ -12,9 +12,9 @@ import hashlib
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
-import orjson
 from observe_core.ids import new_event_id
 from observe_core.models import EventEnvelope
+from observe_core.serialization import loads
 from observe_core.timestamps import utcnow
 
 from phlo_observer import metrics
@@ -47,7 +47,7 @@ class RawPayload:
 
     def json(self) -> Any:
         """Parse the body as JSON."""
-        return orjson.loads(self.body)
+        return loads(self.body)
 
 
 @dataclass(slots=True)
