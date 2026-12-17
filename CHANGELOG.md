@@ -1,5 +1,25 @@
 # Changelog
 
+## [3 packages] - 2026-12-17
+
+### Added
+- phlo-observe: report the stage that failed a run and each event's parent span ([#37](https://github.com/phlohouse/phlo-observe/issues/37))
+- phlo-observer: report the stage that failed a run and each event's parent span ([#37](https://github.com/phlohouse/phlo-observe/issues/37))
+
+### Fixed
+- phlo-observe-core: serialize with the standard json module instead of orjson ([#48](https://github.com/phlohouse/phlo-observe/issues/48))
+- phlo-observe-core: import the OpenTelemetry log modules renamed in 1.46 ([#47](https://github.com/phlohouse/phlo-observe/issues/47))
+- phlo-observe: stop the dlt and trino extras installing their libraries ([#49](https://github.com/phlohouse/phlo-observe/issues/49))
+- phlo-observer: name the same failure as the cause and the failed stage ([#41](https://github.com/phlohouse/phlo-observe/issues/41))
+- phlo-observer: serialize with the standard json module instead of orjson ([#48](https://github.com/phlohouse/phlo-observe/issues/48))
+
+### Contributors
+Thanks to our contributors for this release:
+- @iamgp (8 commits)
+
+---
+Full Changelog: https://github.com/phlohouse/phlo-observe/compare/phlo-observer/v0.2.3...v0.5.0
+
 ## [4 packages] - 2026-09-22
 
 ### Added
