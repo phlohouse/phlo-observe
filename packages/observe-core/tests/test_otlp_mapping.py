@@ -93,7 +93,7 @@ def test_minimal_event_emits_only_present_fields():
 
 def test_drain_log_record_carries_correlation():
     """The OTel drain encodes correlation into record attributes."""
-    pytest.importorskip("opentelemetry._logs")
+    pytest.importorskip("opentelemetry.logs")
     from observe_core.drains.otlp import _HAS_OTEL, OtlpDrain
 
     if not _HAS_OTEL:
