@@ -21,11 +21,10 @@ from observe_core.otlp_mapping import event_to_otlp_attributes
 from observe_core.serialization import loads
 
 try:  # optional extra: phlo-observe-core[otlp]
-    from opentelemetry._logs import LogRecord
-    from opentelemetry._logs.severity import SeverityNumber
-    from opentelemetry.exporter.otlp.proto.http._log_exporter import OTLPLogExporter
-    from opentelemetry.sdk._logs import LoggerProvider
-    from opentelemetry.sdk._logs.export import BatchLogRecordProcessor
+    from opentelemetry.exporter.otlp.proto.http.log_exporter import OTLPLogExporter
+    from opentelemetry.logs import LogRecord, SeverityNumber
+    from opentelemetry.sdk.logs import LoggerProvider
+    from opentelemetry.sdk.logs.export import BatchLogRecordProcessor
 
     _HAS_OTEL = True
 except ImportError:  # pragma: no cover - depends on installed extras
