@@ -24,9 +24,9 @@ text = "Apache-2.0"
 all = ["phlo-observe[dagster,dbt,dlt,pandera,trino]"]
 dagster = ["dagster>=1.8"]
 dbt = []
-dlt = ["dlt>=1.0"]
+dlt = []
 pandera = ["pandera>=0.20"]
-trino = ["trino>=0.330"]
+trino = []
 
 [project.scripts]
 phlo-observe = "phlo_observe.cli:main"
