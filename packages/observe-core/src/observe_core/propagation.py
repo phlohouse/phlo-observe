@@ -30,10 +30,9 @@ import json
 import os
 from typing import Any
 
-import orjson
-
 from observe_core.context import get_context
 from observe_core.models import CORRELATION_KEYS
+from observe_core.serialization import dumps
 
 CONTEXT_ENV_VAR = "OBSERVE_CONTEXT"
 """Environment variable carrying the serialized context envelope."""
@@ -58,7 +57,7 @@ def encode_context(context: dict[str, Any] | None = None) -> str:
         for key, value in source.items()
         if value is not None and (key in CORRELATION_KEYS or key in _PROPAGATED_SERVICE_KEYS)
     }
-    return base64.urlsafe_b64encode(orjson.dumps(envelope)).decode()
+    return base64.urlsafe_b64encode(dumps(envelope)).decode()
 
 
 def decode_context(token: str) -> dict[str, str]:
@@ -66,7 +65,7 @@ def decode_context(token: str) -> dict[str, str]:
     try:
         raw = base64.urlsafe_b64decode(token.encode())
         data = json.loads(raw)
-    except (ValueError, orjson.JSONDecodeError):
+    except ValueError:
         return {}
     if not isinstance(data, dict):
         return {}

@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import orjson
 import pytest
 from observe_core.otlp_mapping import event_to_otlp_attributes
+from observe_core.serialization import loads
 
 
 def _event() -> dict:
@@ -65,15 +65,15 @@ def test_every_correlation_key_is_carried():
         if key == "extra":
             continue
         assert attrs[f"observe.correlation.{key}"] == value
-    assert orjson.loads(attrs["observe.correlation.extra"]) == {"attempt": 2}
+    assert loads(attrs["observe.correlation.extra"]) == {"attempt": 2}
 
 
 def test_structured_sections_are_json():
     attrs = event_to_otlp_attributes(_event())
-    assert orjson.loads(attrs["observe.service"]) == _event()["service"]
-    assert orjson.loads(attrs["observe.error"])["message"] == "load failed"
-    assert orjson.loads(attrs["observe.source"])["producer"] == "phlo-observe"
-    assert orjson.loads(attrs["observe.attributes"]) == {"rows_out": 42}
+    assert loads(attrs["observe.service"]) == _event()["service"]
+    assert loads(attrs["observe.error"])["message"] == "load failed"
+    assert loads(attrs["observe.source"])["producer"] == "phlo-observe"
+    assert loads(attrs["observe.attributes"]) == {"rows_out": 42}
 
 
 def test_minimal_event_emits_only_present_fields():

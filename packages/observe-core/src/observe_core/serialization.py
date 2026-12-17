@@ -1,9 +1,10 @@
 """Value normalization and canonical JSON serialization.
 
-Serialization uses ``orjson``: it is measurably faster than stdlib ``json``,
-natively rejects non-finite floats by normalizing them to ``null`` (handled
-explicitly below so the behaviour is documented, not accidental), and emits
-deterministic UTF-8 output without relying on ``repr``.
+Serialization uses the standard library ``json`` module with compact
+separators and UTF-8 output, so it needs no compiled dependency. Non-finite
+floats become ``null`` (handled explicitly below so the behaviour is
+documented, not accidental), parsing rejects ``NaN``/``Infinity`` tokens, and
+output is deterministic without relying on ``repr``.
 
 Normalization rules (applied before any drain sees an event):
 
@@ -26,13 +27,13 @@ import base64
 import dataclasses
 import datetime as dt
 import enum
+import json
 import math
 import uuid
 from collections.abc import Mapping, Sequence, Set
 from pathlib import Path
 from typing import Any
 
-import orjson
 from pydantic import BaseModel
 
 from observe_core.timestamps import format_rfc3339
@@ -73,7 +74,7 @@ def normalize_value(value: Any, *, max_depth: int = DEFAULT_MAX_DEPTH, _depth: i
     """Normalize an arbitrary value into JSON-safe data.
 
     Returns only ``dict``/``list``/``str``/``int``/``float``/``bool``/``None``
-    so the result always round-trips through orjson.
+    so the result always round-trips through :func:`dumps` and :func:`loads`.
     """
     if value is None or isinstance(value, (bool, int, str)):
         return value
@@ -119,16 +120,52 @@ def normalize_value(value: Any, *, max_depth: int = DEFAULT_MAX_DEPTH, _depth: i
     return {"_observe_unserializable": f"{type(value).__module__}.{type(value).__qualname__}"}
 
 
-def dumps(value: Any) -> bytes:
-    """Serialize normalized data to canonical UTF-8 JSON bytes."""
-    return orjson.dumps(value)
+JSONDecodeError = json.JSONDecodeError
+"""Raised by :func:`loads` for malformed JSON (a ``ValueError`` subclass)."""
 
 
-def loads(data: bytes | str) -> Any:
-    """Parse canonical JSON."""
-    return orjson.loads(data)
+def _encode_default(value: Any) -> Any:
+    """Encode values ``json`` cannot by applying the normalization rules."""
+    return normalize_value(value)
+
+
+def _reject_constant(token: str) -> Any:
+    raise ValueError(f"{token} is not valid JSON")
+
+
+def dumps(value: Any, *, sort_keys: bool = False) -> bytes:
+    """Serialize data to canonical compact UTF-8 JSON bytes.
+
+    Values ``json`` cannot encode are normalized first, and non-finite floats
+    become ``null``, so the output is always valid JSON.
+    """
+    try:
+        text = json.dumps(
+            value,
+            separators=(",", ":"),
+            ensure_ascii=False,
+            allow_nan=False,
+            sort_keys=sort_keys,
+            default=_encode_default,
+        )
+    except ValueError:
+        text = json.dumps(
+            normalize_value(value, max_depth=10_000),
+            separators=(",", ":"),
+            ensure_ascii=False,
+            allow_nan=False,
+            sort_keys=sort_keys,
+        )
+    return text.encode("utf-8")
+
+
+def loads(data: bytes | bytearray | memoryview | str) -> Any:
+    """Parse JSON, rejecting the non-standard ``NaN`` and ``Infinity`` tokens."""
+    if isinstance(data, (bytearray, memoryview)):
+        data = bytes(data)
+    return json.loads(data, parse_constant=_reject_constant)
 
 
 def dumps_line(value: Any) -> bytes:
     r"""Serialize to a single JSON line terminated with ``\n``."""
-    return orjson.dumps(value, option=orjson.OPT_APPEND_NEWLINE)
+    return dumps(value) + b"\n"

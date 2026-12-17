@@ -348,8 +348,8 @@ def test_producer_not_leaked_into_correlation_extra(captured):
 
 def test_otlp_mapping_encodes_v2_sections():
     """entities/tags/contract are encoded into observe.* attributes."""
-    import orjson
     from observe_core.otlp_mapping import event_to_otlp_attributes
+    from observe_core.serialization import loads
 
     canonical = {
         "schema_version": "2.0",
@@ -368,6 +368,6 @@ def test_otlp_mapping_encodes_v2_sections():
         "attributes": {"rows": 10},
     }
     attrs = event_to_otlp_attributes(canonical)
-    assert orjson.loads(attrs["observe.entities"]) == canonical["entities"]
-    assert orjson.loads(attrs["observe.tags"]) == canonical["tags"]
-    assert orjson.loads(attrs["observe.contract"]) == canonical["contract"]
+    assert loads(attrs["observe.entities"]) == canonical["entities"]
+    assert loads(attrs["observe.tags"]) == canonical["tags"]
+    assert loads(attrs["observe.contract"]) == canonical["contract"]

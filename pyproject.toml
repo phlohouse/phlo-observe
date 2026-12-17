@@ -17,7 +17,6 @@ dev = [
     "ty>=0.0.1a16",
     "uv-build>=0.8",
     "pydantic-settings>=2.6",
-    "orjson>=3.10",
 ]
 
 [tool.uv]
