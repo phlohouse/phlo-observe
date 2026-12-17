@@ -13,10 +13,10 @@ from __future__ import annotations
 import uuid
 from typing import Any
 
-import orjson
 import pytest
 from httpx import AsyncClient
 from observe_core.otlp_mapping import event_to_otlp_attributes
+from observe_core.serialization import dumps
 from phlo_observer.adapters import ADAPTERS, RawPayload
 
 _SEVERITY_NUMBER = {
@@ -69,7 +69,7 @@ def otlp_body(*records: dict[str, Any], resource_attrs: list | None = None) -> d
 
 
 def normalize(body: dict[str, Any]):
-    payload = RawPayload(producer="otlp", source_kind="otlp", body=orjson.dumps(body))
+    payload = RawPayload(producer="otlp", source_kind="otlp", body=dumps(body))
     return ADAPTERS["otlp"].normalize(payload)
 
 

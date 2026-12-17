@@ -660,10 +660,10 @@ class CaptureBackend:
             return list(self._events)
 
     def payloads(self) -> list[dict[str, Any]]:
-        """Captured canonical payloads (``orjson``-decoded)."""
-        import orjson  # noqa: PLC0415
+        """Captured canonical payloads, decoded."""
+        from observe_core.serialization import loads  # noqa: PLC0415
 
-        return [orjson.loads(event.payload) for event in self.events]
+        return [loads(event.payload) for event in self.events]
 
     def clear(self) -> None:
         """Drop all captured events."""

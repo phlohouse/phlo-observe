@@ -11,9 +11,9 @@ import re
 from enum import StrEnum
 from typing import Annotated, Any
 
-import orjson
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, PlainSerializer, model_validator
 
+from observe_core.serialization import dumps, loads
 from observe_core.timestamps import ensure_utc, format_rfc3339
 
 SCHEMA_VERSION = "2.0"
@@ -274,9 +274,9 @@ class EventEnvelope(BaseModel):
 
     def to_json_bytes(self) -> bytes:
         """Serialize the envelope to canonical UTF-8 JSON bytes."""
-        return orjson.dumps(self.to_canonical_dict())
+        return dumps(self.to_canonical_dict())
 
     @classmethod
     def from_json(cls, data: bytes | str) -> EventEnvelope:
         """Parse an envelope from canonical JSON."""
-        return cls.model_validate(orjson.loads(data))
+        return cls.model_validate(loads(data))
