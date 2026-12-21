@@ -1072,7 +1072,7 @@ wheels = [
 
 [[package]]
 name = "phlo-observe"
-version = "0.2.3"
+version = "0.3.0"
 source = { editable = "packages/phlo-observe-sdk" }
 dependencies = [
     { name = "phlo-observe-core" },
@@ -1105,7 +1105,7 @@ provides-extras = ["all", "dagster", "dbt", "dlt", "pandera", "trino"]
 
 [[package]]
 name = "phlo-observe-core"
-version = "0.4.0"
+version = "0.4.1"
 source = { editable = "packages/observe-core" }
 dependencies = [
     { name = "httpx" },
@@ -1186,7 +1186,7 @@ requires-dist = [
 
 [[package]]
 name = "phlo-observer"
-version = "0.2.3"
+version = "0.3.0"
 source = { editable = "services/phlo-observer" }
 dependencies = [
     { name = "alembic" },
