@@ -1,6 +1,6 @@
 """Keystone-style example: a generic app instrumented with observe-core only.
 
-No Phlo SDK is required (spec §98): a lab-automation-style WAP story — load a
+No phlo SDK is required (spec §98): a lab-automation-style WAP story — load a
 plate to an audit branch, validate, promote — emitted directly through
 ``observe()``/``event()`` with explicit correlation. The observer timeline
 shows the phases correlated on one run.

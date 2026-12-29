@@ -93,7 +93,7 @@ overlapping runs are safe.
 ## Audit versus observability
 
 `phlo-observe` is an operational observability system. It may record decisions
-such as WAP promotion for visibility, but V1 is not by itself a validated
+such as a checked run going live, for visibility, but V1 is not by itself a validated
 authoritative electronic audit trail for GxP records.
 
 If regulated workflows later depend on it as a system of record, separate

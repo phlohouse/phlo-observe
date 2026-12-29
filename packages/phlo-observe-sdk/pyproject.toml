@@ -8,14 +8,14 @@ dependencies = [
     "phlo-observe-query",
     "pydantic>=2.8",
 ]
-description = "Phlo-specific observability SDK: domain contexts, typed event attributes and integrations for Dagster, dbt, DLT, Pandera, WAP, Iceberg/Nessie and Trino."
+description = "phlo-specific observability SDK: domain contexts, typed event attributes and integrations for Dagster, dbt, DLT, Pandera, WAP, Iceberg/Nessie and Trino."
 name = "phlo-observe"
 readme = "README.md"
 requires-python = ">=3.12"
 version = "0.3.0"
 
 [[project.authors]]
-name = "Phlo"
+name = "phlo"
 
 [project.license]
 text = "Apache-2.0"

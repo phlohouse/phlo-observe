@@ -406,7 +406,7 @@ def test_tail_sampling_via_settings(make_runtime):
 def test_tail_sampler_terminal_events_configurable():
     """Application-named run boundaries close the buffer (spec §7.7).
 
-    Phlo's ``pipeline.run`` carries no ``.completed`` suffix; registered via
+    phlo's ``pipeline.run`` carries no ``.completed`` suffix; registered via
     ``terminal_events`` it still ends the run — boring runs drop there.
     """
     emitted = []

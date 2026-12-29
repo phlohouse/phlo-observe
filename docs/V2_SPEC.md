@@ -2,7 +2,7 @@
 
 **Status:** Proposed future architecture
 
-**Audience:** Phlo maintainers, platform engineers, junior developers implementing scoped work packages, reviewers, and future contributors.
+**Audience:** phlo maintainers, platform engineers, junior developers implementing scoped work packages, reviewers, and future contributors.
 
 **Relationship to V1:** V2 is an evolution of the V1 system. It must not invalidate V1's core contracts unless a migration is explicitly described here. V1 remains the implementation baseline and production proving ground.
 
@@ -10,10 +10,10 @@
 
 # 1. Purpose
 
-V1 establishes a coherent, Python-first observability system for Phlo:
+V1 establishes a coherent, Python-first observability system for phlo:
 
 1. `observe-core` — generic wide-event SDK and runtime;
-2. `phlo-observe-sdk` — Phlo-specific context, semantics, and framework integrations;
+2. `phlo-observe-sdk` — phlo-specific context, semantics, and framework integrations;
 3. `phlo-observer` — central ingestion, normalization, correlation, persistence, and query service.
 
 V2 should not simply add more integrations or UI fields. Its purpose is to make observability **operationally intelligent, horizontally scalable, fleet-wide, agent-consumable, and capable of learning from the telemetry it already has**.
@@ -49,7 +49,7 @@ V2 must **not** become any of the following:
 - an LLM chatbot bolted onto logs;
 - a reason to rewrite working Python code in Rust without profiling evidence.
 
-Phlo Observe should remain opinionated around **data platform operations and the Phlo execution model**.
+phlo Observe should remain opinionated around **data platform operations and the phlo execution model**.
 
 ---
 
@@ -61,7 +61,7 @@ V2 work should begin only after V1 has demonstrated all of the following in real
 
 Before V2 implementation starts, V1 should have:
 
-- at least 90 days of continuous use in at least one real Phlo deployment;
+- at least 90 days of continuous use in at least one real phlo deployment;
 - telemetry from at least Dagster, dbt, DLT, WAP/promotion logic, and one infrastructure source;
 - at least 1 million persisted canonical events, unless deployment volume is genuinely lower;
 - at least 100 complete multi-stage pipeline runs visible end-to-end;
@@ -148,7 +148,7 @@ Inference is allowed only when explicit correlation is unavailable, and inferred
 
 ## 4.4 Derived telemetry is reproducible
 
-If Phlo Observe derives a run state, incident, anomaly, lineage edge, or diagnosis, it must be possible to identify:
+If phlo Observe derives a run state, incident, anomaly, lineage edge, or diagnosis, it must be possible to identify:
 
 - the source events used;
 - the derivation rule or model version;
@@ -161,7 +161,7 @@ Automated correlation, anomaly detection, and agent-generated explanations must 
 
 ## 4.6 Observability cannot become a pipeline dependency
 
-Loss or degradation of Phlo Observe must not normally prevent pipeline execution.
+Loss or degradation of phlo Observe must not normally prevent pipeline execution.
 
 Exceptions may exist for explicitly configured policy gates, but they must be opt-in and fail according to documented policy.
 
@@ -362,7 +362,7 @@ V2 adds formal propagation for:
 - task queues;
 - shell-out execution;
 - dbt subprocess invocation;
-- container-to-container calls where Phlo controls both sides.
+- container-to-container calls where phlo controls both sides.
 
 Define a compact context envelope:
 
@@ -520,7 +520,7 @@ Rust may own:
 Rust must **not** initially own:
 
 - Python event-building semantics;
-- Phlo domain correlation;
+- phlo domain correlation;
 - schema business logic;
 - anomaly detection;
 - database persistence;
@@ -543,9 +543,9 @@ Users must not need to care whether the runtime is Python or native.
 
 ## 9.1 Goal
 
-The Phlo SDK becomes a semantic layer rather than just a collection of enrichers.
+The phlo SDK becomes a semantic layer rather than just a collection of enrichers.
 
-It should understand and standardize concepts that recur across Phlo:
+It should understand and standardize concepts that recur across phlo:
 
 - run;
 - asset;
@@ -704,7 +704,7 @@ V2 expands `phlo-observer` into a proper fleet telemetry consumer.
 
 Support four classes of source:
 
-1. **native SDK** — Phlo-owned code using `observe-core`;
+1. **native SDK** — phlo-owned code using `observe-core`;
 2. **OTel-native** — services already exporting OTLP;
 3. **API-polled** — systems queried for state or history;
 4. **log/event-adapted** — systems whose structured logs or event streams are transformed.
@@ -866,7 +866,7 @@ running
   └──► degraded
 ```
 
-A Phlo pipeline run may also have semantic phases:
+A phlo pipeline run may also have semantic phases:
 
 ```text
 ingest → write → transform → validate → promote → cleanup
@@ -1186,11 +1186,11 @@ Grouping signals:
 
 # 18. Change intelligence
 
-Observability is much more useful if Phlo knows what changed.
+Observability is much more useful if phlo knows what changed.
 
 V2 should ingest change metadata from:
 
-- Phlo deployment version;
+- phlo deployment version;
 - Git commit SHA;
 - container image digest;
 - dbt manifest version/hash;
@@ -1541,7 +1541,7 @@ Clients should refetch authoritative state after receiving a notification.
 
 # 27. Observatory contract
 
-Phlo Observe must support the Observatory without embedding presentation logic.
+phlo Observe must support the Observatory without embedding presentation logic.
 
 V2 should enable these views cleanly:
 
@@ -1644,7 +1644,7 @@ Track per asset:
 
 Do not attempt to become a full standalone data-quality product.
 
-Phlo Observe stores and correlates outcomes from Pandera/dbt/other checks and may derive trends.
+phlo Observe stores and correlates outcomes from Pandera/dbt/other checks and may derive trends.
 
 ---
 
@@ -1759,7 +1759,7 @@ observe:action
 
 ## 33.3 Row/entity restrictions
 
-If Phlo becomes multi-tenant or environment-separated, access control must be enforceable by:
+If phlo becomes multi-tenant or environment-separated, access control must be enforceable by:
 
 - tenant;
 - environment;
@@ -1799,7 +1799,7 @@ Redaction rules must be versioned and testable.
 
 # 35. GxP and regulated context
 
-Phlo Observe remains an observability system unless explicitly validated for another purpose.
+phlo Observe remains an observability system unless explicitly validated for another purpose.
 
 V2 must preserve the distinction between:
 
@@ -1930,7 +1930,7 @@ Targets should be validated against hardware profile, but V2 design goals are:
 
 - p95 event-finalization overhead below 250 µs excluding user field construction;
 - non-blocking enqueue under normal queue conditions;
-- telemetry CPU overhead below 1% for normal Phlo workloads;
+- telemetry CPU overhead below 1% for normal phlo workloads;
 - bounded memory under exporter outage.
 
 ## Observer ingest
@@ -1970,7 +1970,7 @@ Create reproducible benchmarks for:
 - relationship traversal;
 - projection rebuild.
 
-Benchmark datasets should include realistic Phlo event shapes, not trivial tiny dictionaries.
+Benchmark datasets should include realistic phlo event shapes, not trivial tiny dictionaries.
 
 ---
 
@@ -2026,7 +2026,7 @@ Avoid migrations that rewrite the entire events table synchronously.
 
 # 46. Self-observability
 
-Phlo Observe must observe itself without creating infinite recursion.
+phlo Observe must observe itself without creating infinite recursion.
 
 Expose Prometheus/OpenTelemetry metrics for:
 
@@ -2303,7 +2303,7 @@ Implement:
 
 Exit criteria:
 
-- a representative Phlo run displays end-to-end relationship chain.
+- a representative phlo run displays end-to-end relationship chain.
 
 ## Phase 4 — Insight engine
 
@@ -2428,7 +2428,7 @@ V2 can be considered complete only when all mandatory items below are met.
 - [x] dynamic sampling is available.
 - [x] SDK health is observable.
 
-## Phlo semantics
+## phlo semantics
 
 - [x] canonical entity identifiers are implemented.
 - [x] Dagster, dbt, DLT, quality, WAP/Nessie, Iceberg, and Trino adapters satisfy V2 contracts.
@@ -2489,7 +2489,7 @@ Unless production evidence forces reconsideration, the following decisions shoul
 1. **Wide events remain the primary developer-facing abstraction.**
 2. **Python remains the primary SDK language.**
 3. **A Rust runtime is optional and evidence-driven.**
-4. **OpenTelemetry remains the interoperability standard; Phlo does not invent a competing wire ecosystem.**
+4. **OpenTelemetry remains the interoperability standard; phlo does not invent a competing wire ecosystem.**
 5. **PostgreSQL remains the default operational store.**
 6. **A dedicated event analytics store is conditional on demonstrated scale need.**
 7. **A durable event bus is conditional, not foundational.**
@@ -2501,7 +2501,7 @@ Unless production evidence forces reconsideration, the following decisions shoul
 13. **Agent outputs must be evidence-grounded.**
 14. **Agent access is read-only by default.**
 15. **Observability remains distinct from authoritative audit trail unless separately validated.**
-16. **Observer outages must not normally stop Phlo workloads.**
+16. **Observer outages must not normally stop phlo workloads.**
 17. **The Observatory consumes observer APIs; presentation logic does not live inside observer internals.**
 
 ---

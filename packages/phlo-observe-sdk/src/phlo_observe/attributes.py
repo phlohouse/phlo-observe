@@ -1,4 +1,4 @@
-"""Typed attribute payloads for common Phlo events.
+"""Typed attribute payloads for common phlo events.
 
 Each model serializes to the ``attributes`` object of a canonical event via
 :meth:`attrs`. All fields optional beyond the identifiers so partial data is

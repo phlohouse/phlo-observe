@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://phlohouse.dev/schemas/error-v1.schema.json",
-  "title": "Phlo Structured Error",
+  "title": "phlo Structured Error",
   "type": "object",
   "required": ["message"],
   "properties": {

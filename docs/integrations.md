@@ -34,7 +34,7 @@ configure(
 ## Dagster
 
 - Client-side: `phlo_observe.integrations.dagster.dagster_run_scope()`
-  attaches Phlo run/asset context to a Dagster run; `dagster_step()`,
+  attaches phlo run/asset context to a Dagster run; `dagster_step()`,
   `emit_materialization()` and `emit_asset_check()` cover steps, assets and
   checks.
 - Server-side: POST Dagster event records to `/v1/ingest/dagster`. Run start/

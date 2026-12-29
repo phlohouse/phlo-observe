@@ -130,7 +130,7 @@ def test_configure_phlo_settings_roundtrip_revalidated():
 
 
 def test_configure_phlo_registers_phlo_terminal_events():
-    """Phlo run boundaries (pipeline.run et al.) reach the tail sampler."""
+    """phlo run boundaries (pipeline.run et al.) reach the tail sampler."""
     rt = configure_phlo(service_name="sdk-test", drains=[], spool_enabled=False, tail_sampling=True)
     try:
         assert rt._tail is not None

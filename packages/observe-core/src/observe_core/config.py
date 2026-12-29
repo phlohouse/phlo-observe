@@ -292,7 +292,7 @@ class ObserveSettings(BaseSettings):
     """Event names that close a run buffer for a keep/drop decision
     (spec §7.7). Matched exactly; names ending ``.completed``/``.failed``/
     ``.cancelled`` are always terminal. Core ships no names of its own —
-    applications register their run-boundary vocabulary (for Phlo,
+    applications register their run-boundary vocabulary (for phlo,
     ``configure_phlo`` supplies ``pipeline.run`` etc.)."""
 
     telemetry_required: bool = False

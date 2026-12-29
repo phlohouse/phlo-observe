@@ -108,7 +108,7 @@ def is_entity_id(value: object) -> bool:
 
 
 def asset_id(*parts: object) -> EntityId:
-    """``asset://<path>`` — a Phlo asset key such as ``silver.samples``."""
+    """``asset://<path>`` — a phlo asset key such as ``silver.samples``."""
     return entity_id("asset", *parts)
 
 

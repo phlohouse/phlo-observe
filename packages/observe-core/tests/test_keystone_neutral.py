@@ -1,8 +1,8 @@
 """Keystone compatibility (hardening item 12).
 
-observe-core must express a non-Phlo domain — Keystone-style lab/ELN
+observe-core must express a non-phlo domain — Keystone-style lab/ELN
 operations — using only the generic envelope. If a Keystone concept needs
-a Phlo-specific field to be representable, the core model is not neutral.
+a phlo-specific field to be representable, the core model is not neutral.
 """
 
 from __future__ import annotations
@@ -85,12 +85,12 @@ def test_keystone_operations_emit_cleanly(captured: Any) -> None:
 
 
 def test_no_phlo_concepts_leak_into_core() -> None:
-    """The generic package must not special-case Phlo vocabulary."""
+    """The generic package must not special-case phlo vocabulary."""
     import inspect
 
     import observe_core.models as models
 
     src = inspect.getsource(models)
-    # Phlo-specific nouns must not appear as model fields/constants.
+    # phlo-specific nouns must not appear as model fields/constants.
     for leak in ("dagster", "dbt", "iceberg", "nessie", "trino", "pandera"):
         assert leak not in src.lower(), f"{leak} leaked into observe-core models"

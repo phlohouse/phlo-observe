@@ -1,4 +1,4 @@
-"""Phlo operation helpers: preconfigured ``observe()`` blocks.
+"""phlo operation helpers: preconfigured ``observe()`` blocks.
 
 Each helper returns an :class:`observe_core.observe` context manager with the
 canonical event name, category and correlation already wired, so call sites

@@ -20,7 +20,7 @@ ARG VCS_REF=unknown
 ARG VERSION=dev
 
 LABEL org.opencontainers.image.title="phlo-observer" \
-      org.opencontainers.image.description="Phlo observability ingestion and query service" \
+      org.opencontainers.image.description="phlo observability ingestion and query service" \
       org.opencontainers.image.source="https://github.com/phlohouse/phlo-observe" \
       org.opencontainers.image.revision="${VCS_REF:-unknown}" \
       org.opencontainers.image.version="${VERSION:-dev}"

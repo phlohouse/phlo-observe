@@ -13,7 +13,7 @@ prek install          # git pre-commit hooks (ruff, ty, lock check)
 ## Layout
 
 - `packages/observe-core` — generic event library (`observe_core`)
-- `packages/phlo-observe-sdk` — Phlo SDK (`phlo_observe`)
+- `packages/phlo-observe-sdk` — phlo SDK (`phlo_observe`)
 - `packages/observe-query` — read client and agent tools (`observe_query`)
 - `services/phlo-observer` — ingestion/query service (`phlo_observer`)
 - `schemas/` — canonical JSON Schemas
@@ -61,7 +61,7 @@ or `pypi-sdk`. No PyPI API token or repository secret is required.
 
 - Python 3.12+, fully typed; `ty` must pass.
 - Ruff lint + format, Google-style docstrings on public API.
-- `observe-core` must stay generic: no Phlo/Dagster/dbt imports.
+- `observe-core` must stay generic: no phlo/Dagster/dbt imports.
 - Secrets are redacted before any drain; never log tokens.
 - One event per operation; debug logs are a separate signal.
 

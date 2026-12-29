@@ -1,4 +1,4 @@
-"""phlo-observe: Phlo-specific contexts and integrations on top of observe-core.
+"""phlo-observe: phlo-specific contexts and integrations on top of observe-core.
 
 Quick start::
 
