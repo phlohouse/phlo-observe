@@ -1,6 +1,6 @@
-"""Reusable realistic Phlo telemetry workloads for hardening tests.
+"""Reusable realistic phlo telemetry workloads for hardening tests.
 
-Scenarios model what Phlo actually emits: Dagster runs with steps, assets,
+Scenarios model what phlo actually emits: Dagster runs with steps, assets,
 partitions and checks; DLT loads; dbt invocations; Pandera checks; WAP
 branch lifecycles; Nessie/Iceberg commits; Trino queries. All timestamps
 are simulated (``observed_at``) so histories compress into milliseconds of

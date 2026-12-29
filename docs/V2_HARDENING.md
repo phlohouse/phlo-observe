@@ -282,7 +282,7 @@ from rebuild with no error raised anywhere.
 | Two replicas could both insert the first baseline row for an `(entity, metric)` key — the loser's plain `session.add` hit the unique index and its whole projection pass failed open, silently dropping its sample until the next rebuild | data loss | `BatchState.load` pre-creates baseline shells with `INSERT .. ON CONFLICT DO NOTHING` before the locked select — the same precreate-then-lock pattern the entity/edge flush already used | `test_concurrent_baseline_samples_merge` |
 | Full `rebuild_projections` deleted all derived tables and replayed under no synchronization — an ingest committing mid-rebuild could have its projection writes deleted, or land in already-scanned keyset regions and never be replayed; the limitation note understated this as insights/incidents-only | data loss | Advisory lock `_PROJECTION_LOCK_KEY`: ingest projection passes hold `pg_advisory_xact_lock_shared`, rebuilds hold `pg_advisory_xact_lock` (exclusive). Canonical event inserts are *not* gated — events committed during a rebuild stay durable and are folded by the queued ingest pass or the next rebuild. `reprocess` takes the shared lock per page | `test_ingest_projection_writes_wait_for_rebuild_lock`, `test_rebuild_with_concurrent_ingest_converges` |
 | Open-insight dedupe lived only in the per-transaction `open_by_dedupe` map — two replicas could insert duplicate open insights for one dedupe key | correctness | Partial unique index `uq_observe_insights_open_dedupe` on `dedupe_key WHERE state = 'open'`; migration `0007` first collapses pre-existing duplicates (earliest row keeps `open`, absorbs merged producers/evidence; losers marked `suppressed` with `deduped_into`). The loser's insert `IntegrityError` is caught by the fail-open projection savepoint; manual resolved->open transitions lock the row and map the violation to HTTP 409 | `test_concurrent_open_insight_dedupes_in_db`, `test_second_open_row_same_dedupe_key_rejected`, `test_reopen_when_another_open_row_exists_is_409` |
-| `TailSampler` only treated names ending `.completed`/`.failed`/`.cancelled` as terminal, but Phlo's run boundaries are `pipeline.run`/`dlt.pipeline.run`/`dbt.invocation` — every tail-sampled run buffered until `max_age_seconds` (1 h default), the size bound, or shutdown | feature dead on real telemetry | `ObserveSettings.tail_terminal_events` (env `OBSERVE_TAIL_TERMINAL_EVENTS`, CSV/JSON) names exact terminal events; the suffix heuristic is kept for generic apps. `configure_phlo` unions `PHLO_TAIL_TERMINAL_EVENTS` with any caller-provided names | `test_tail_sampler_terminal_events_*`, `test_configure_phlo_registers_phlo_terminal_events`, `test_env_tail_terminal_events_csv` |
+| `TailSampler` only treated names ending `.completed`/`.failed`/`.cancelled` as terminal, but phlo's run boundaries are `pipeline.run`/`dlt.pipeline.run`/`dbt.invocation` — every tail-sampled run buffered until `max_age_seconds` (1 h default), the size bound, or shutdown | feature dead on real telemetry | `ObserveSettings.tail_terminal_events` (env `OBSERVE_TAIL_TERMINAL_EVENTS`, CSV/JSON) names exact terminal events; the suffix heuristic is kept for generic apps. `configure_phlo` unions `PHLO_TAIL_TERMINAL_EVENTS` with any caller-provided names | `test_tail_sampler_terminal_events_*`, `test_configure_phlo_registers_phlo_terminal_events`, `test_env_tail_terminal_events_csv` |
 
 Two consequences worth noting operationally:
 
@@ -368,7 +368,7 @@ seeded healthy segments.
 
 - Production HA: run >= 2 replicas behind a load balancer — HA ingest,
   dedup and cross-instance SSE are proven. A single replica remains a
-  supported configuration for development, local Phlo deployments and
+  supported configuration for development, local phlo deployments and
   small/non-critical installations — it simply has no failover and its
   SSE hub is instance-local (which is correct, since it is the only
   instance). `stream_notify` defaults on and is harmless on one replica;
@@ -403,7 +403,7 @@ seeded healthy segments.
   requirement (cross-instance SSE fan-out) with zero new infrastructure;
   notification loss is handled by the SSE hint contract, not a bus.
 - **ClickHouse / columnar store**: no evidence yet. Ingest at 692
-  events/s realistic on laptop Postgres; production Phlo event volumes
+  events/s realistic on laptop Postgres; production phlo event volumes
   (low thousands/minute) are far below the measured headroom. Revisit if
   sustained ingest exceeds ~5k events/s or query latency on `events`
   degrades past observatory-interactive thresholds (~500 ms).

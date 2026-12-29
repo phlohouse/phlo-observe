@@ -1,11 +1,11 @@
 # phlo-observe
 
-A coherent observability system for Phlo and related Python applications.
+A coherent observability system for phlo and related Python applications.
 
 The system has four components:
 
 - **`phlo-observe-core`** — generic wide-event observability, context propagation, structured errors, buffering, redaction, sampling and drains.
-- **`phlo-observe`** — Phlo-specific contexts and integrations for Dagster, dbt, DLT, Pandera, WAP, Iceberg/Nessie and Trino.
+- **`phlo-observe`** — phlo-specific contexts and integrations for Dagster, dbt, DLT, Pandera, WAP, Iceberg/Nessie and Trino.
 - **`phlo-observe-query`** — read-only query client and agent tools for investigation.
 - **`phlo-observer`** — central ingestion, normalization, correlation, persistence and query service for Observatory and downstream telemetry systems.
 
@@ -65,7 +65,7 @@ normalizes, correlates and serves `GET /v1/events`, `/v1/runs/{id}/timeline`,
 ## Repository layout
 
 - `packages/observe-core` — generic library (context, queue, drains, spool)
-- `packages/phlo-observe-sdk` — Phlo contexts + integrations
+- `packages/phlo-observe-sdk` — phlo contexts + integrations
 - `packages/observe-query` — read-only query client + agent tools
 - `services/phlo-observer` — FastAPI + Postgres service + Alembic migrations
 - `schemas/` — canonical JSON Schemas
@@ -82,7 +82,7 @@ and operational limitations.
 ## Audit versus observability
 
 `phlo-observe` is an operational observability system. It may record decisions
-such as WAP promotion for visibility, but V1 is not by itself a validated
+such as a checked run going live, for visibility, but V1 is not by itself a validated
 authoritative electronic audit trail for GxP records.
 
 If regulated workflows later depend on it as a system of record, separate

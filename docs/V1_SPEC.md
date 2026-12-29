@@ -9,15 +9,15 @@ Repository: `phlohouse/phlo-observe`
 
 ## 1. Purpose
 
-`phlo-observe` provides a coherent observability system for Phlo and other Python applications such as Keystone.
+`phlo-observe` provides a coherent observability system for phlo and other Python applications such as Keystone.
 
-The problem it solves is not a lack of logs. Phlo already consists of systems that emit their own telemetry: Dagster, dbt, Trino, Nessie, Iceberg, object storage, PostgreSQL, and application code. The problem is that those signals are fragmented, use different schemas, and are hard to correlate into one understandable story for a pipeline run, asset materialization, validation failure, WAP branch, or promotion.
+The problem it solves is not a lack of logs. phlo already consists of systems that emit their own telemetry: Dagster, dbt, Trino, Nessie, Iceberg, object storage, PostgreSQL, and application code. The problem is that those signals are fragmented, use different schemas, and are hard to correlate into one understandable story for a pipeline run, asset materialization, validation failure, WAP branch, or promotion.
 
 V1 therefore has three distinct components:
 
-1. **`observe-core`** — a generic Python library for operation-scoped wide events, structured errors, context propagation, asynchronous emission, redaction, sampling, and pluggable drains. This component is not Phlo-specific and may be used by Keystone or other applications.
-2. **`phlo-observe-sdk`** — Phlo-specific enrichers, helpers, integrations, schemas, and adapters that add concepts such as runs, assets, partitions, WAP branches, Iceberg tables/snapshots, Dagster context, dbt invocations, and data-quality outcomes.
-3. **`phlo-observer`** — a long-running service that consumes first-party Phlo events and telemetry from external systems, preserves the raw source data, normalizes signals into a canonical event model, correlates related events, persists them, exposes query APIs, and forwards telemetry to OpenTelemetry-compatible backends.
+1. **`observe-core`** — a generic Python library for operation-scoped wide events, structured errors, context propagation, asynchronous emission, redaction, sampling, and pluggable drains. This component is not phlo-specific and may be used by Keystone or other applications.
+2. **`phlo-observe-sdk`** — phlo-specific enrichers, helpers, integrations, schemas, and adapters that add concepts such as runs, assets, partitions, WAP branches, Iceberg tables/snapshots, Dagster context, dbt invocations, and data-quality outcomes.
+3. **`phlo-observer`** — a long-running service that consumes first-party phlo events and telemetry from external systems, preserves the raw source data, normalizes signals into a canonical event model, correlates related events, persists them, exposes query APIs, and forwards telemetry to OpenTelemetry-compatible backends.
 
 This is a **proper V1**, not a prototype. The implementation must be production-usable, documented, tested, configurable, observable, safe under failure, and designed so Observatory can rely on it as its event data plane.
 
@@ -27,7 +27,7 @@ This is a **proper V1**, not a prototype. The implementation must be production-
 
 V1 MUST provide all of the following:
 
-- One coherent event model across first-party Phlo code and external systems.
+- One coherent event model across first-party phlo code and external systems.
 - Operation-scoped **wide events**: an operation accumulates context and emits one rich completion event rather than many unrelated informational log lines.
 - Structured failures with machine-readable `code`, `message`, `why`, `fix`, exception type, and traceback information.
 - Correlation across service, run, asset, partition, branch, table, snapshot, trace, and invocation identifiers.
@@ -38,7 +38,7 @@ V1 MUST provide all of the following:
 - Redaction of secrets and configured sensitive fields before events leave the application process.
 - Context propagation using Python `contextvars`.
 - Sync and async Python support.
-- A Phlo SDK with explicit helpers for Dagster, dbt, DLT, WAP, Iceberg/Nessie, Pandera/data-quality, and generic pipeline operations.
+- A phlo SDK with explicit helpers for Dagster, dbt, DLT, WAP, Iceberg/Nessie, Pandera/data-quality, and generic pipeline operations.
 - A `phlo-observer` HTTP service that can ingest canonical events and supported external telemetry.
 - Raw source preservation for externally ingested telemetry.
 - Normalization into a versioned canonical event envelope.
@@ -112,7 +112,7 @@ Normalization MUST NOT destroy information.
 
 ### 4.3 Canonical semantics
 
-The system MUST normalize common concepts into a stable Phlo event envelope while retaining source-specific fields.
+The system MUST normalize common concepts into a stable phlo event envelope while retaining source-specific fields.
 
 ### 4.4 Correlation, not forced flattening
 
@@ -120,7 +120,7 @@ Not every producer has the same model. The observer should correlate related sig
 
 ### 4.5 Open standards at boundaries
 
-Use OpenTelemetry/OTLP for interoperability wherever practical. Phlo MAY define richer domain events internally, but should not invent a proprietary transport when OTLP or plain HTTP/JSON is sufficient.
+Use OpenTelemetry/OTLP for interoperability wherever practical. phlo MAY define richer domain events internally, but should not invent a proprietary transport when OTLP or plain HTTP/JSON is sufficient.
 
 ### 4.6 No network I/O on the normal application hot path
 
@@ -439,7 +439,7 @@ The SDK MUST publish a registry/constants module to avoid uncontrolled string pr
 
 ## 9. Scope
 
-`observe-core` is generic. It MUST NOT import Dagster, dbt, DLT, Iceberg, Nessie, Pandera, Phlo, or Keystone packages.
+`observe-core` is generic. It MUST NOT import Dagster, dbt, DLT, Iceberg, Nessie, Pandera, phlo, or Keystone packages.
 
 Its responsibility is the mechanics of reliable structured event creation and emission.
 
@@ -815,11 +815,11 @@ Requirements:
 
 ---
 
-# Part IV — Component 2: Phlo SDK
+# Part IV — Component 2: phlo SDK
 
 ## 21. Scope
 
-`phlo-observe-sdk` depends on `observe-core` and adds Phlo semantics. Optional integration extras MUST prevent installing the SDK from pulling every ecosystem dependency.
+`phlo-observe-sdk` depends on `observe-core` and adds phlo semantics. Optional integration extras MUST prevent installing the SDK from pulling every ecosystem dependency.
 
 Example extras:
 
@@ -880,7 +880,7 @@ with table_context(
 
 These MUST compose through `contextvars`.
 
-## 23. Phlo event attributes
+## 23. phlo event attributes
 
 Define typed models/helpers for common event payloads.
 
@@ -1011,7 +1011,7 @@ The abstraction SHOULD be general enough to later support Great Expectations/Sod
 
 ## 28. WAP integration
 
-WAP is a first-class Phlo domain.
+WAP is a first-class phlo domain.
 
 Required events:
 
@@ -1040,7 +1040,7 @@ The SDK should provide helper functions for code directly managing Iceberg/Nessi
 
 Capture where available:
 
-- catalog;
+- catalogue;
 - namespace;
 - table;
 - branch/reference;
@@ -1055,7 +1055,7 @@ Do not require expensive table scans solely for observability fields.
 
 ## 30. Trino integration
 
-The SDK need not instrument Trino server internals. For client-side Phlo query execution, provide helper context/events capturing:
+The SDK need not instrument Trino server internals. For client-side phlo query execution, provide helper context/events capturing:
 
 - query ID;
 - catalog/schema;
@@ -1068,14 +1068,14 @@ The SDK need not instrument Trino server internals. For client-side Phlo query e
 
 SQL text MUST be configurable and disabled by default in production because it may contain sensitive values. Prefer query hash plus optional sanitized statement.
 
-## 31. Phlo logging bridge
+## 31. phlo logging bridge
 
 Provide a standard logging configuration helper that:
 
 - outputs normal application logs;
 - binds event/run/trace IDs;
 - prevents duplicate handlers;
-- does not force a specific logging framework on all Phlo services.
+- does not force a specific logging framework on all phlo services.
 
 ---
 
@@ -1087,7 +1087,7 @@ Provide a standard logging configuration helper that:
 
 It MUST:
 
-- receive canonical events from `observe-core`/Phlo SDK;
+- receive canonical events from `observe-core`/phlo SDK;
 - ingest supported external telemetry;
 - validate payloads;
 - preserve source/raw information;
@@ -1115,7 +1115,7 @@ V1 recommended stack:
 - `uvicorn`
 - Prometheus client
 
-PostgreSQL is the V1 canonical store for normalized observer data. This avoids making the observer dependent on Phlo's lakehouse being healthy in order to explain why the lakehouse is unhealthy.
+PostgreSQL is the V1 canonical store for normalized observer data. This avoids making the observer dependent on phlo's lakehouse being healthy in order to explain why the lakehouse is unhealthy.
 
 The observer MUST NOT store its operational database in Iceberg for V1.
 
@@ -1533,11 +1533,11 @@ CI MUST test:
 
 ## 50. Integration strategy
 
-Phlo-observer must consume telemetry from existing platform systems without requiring every system to use the Python SDK.
+phlo-observer must consume telemetry from existing platform systems without requiring every system to use the Python SDK.
 
 There are three supported patterns:
 
-1. **SDK-native** — Phlo Python application emits canonical events.
+1. **SDK-native** — phlo Python application emits canonical events.
 2. **Collector/telemetry-native** — system emits OTLP/logs/metrics to an OpenTelemetry Collector; selected records are routed to observer or a compatible adapter.
 3. **Artifact/API polling/webhook adapter** — observer consumes system-specific artifacts or APIs where that is the best available interface.
 
@@ -1582,7 +1582,7 @@ Fields:
 
 ## 53. Trino source adapter
 
-Preferred sources may include event listener output, OTLP/log integration, or Phlo client instrumentation depending on deployment.
+Preferred sources may include event listener output, OTLP/log integration, or phlo client instrumentation depending on deployment.
 
 Normalize meaningful query lifecycle events.
 
@@ -1592,7 +1592,7 @@ Store query ID and sanitized metadata.
 
 ## 54. Nessie source adapter
 
-Where practical, consume commit/reference operations from direct Phlo SDK events first. If server-side telemetry is available, correlate commits/branches using branch/ref and commit hashes.
+Where practical, consume commit/reference operations from direct phlo SDK events first. If server-side telemetry is available, correlate commits/branches using branch/ref and commit hashes.
 
 Do not require Nessie polling that creates material operational load solely for V1 observability.
 
@@ -1600,7 +1600,7 @@ Do not require Nessie polling that creates material operational load solely for 
 
 Iceberg operations may be observed through:
 
-- Phlo SDK around table commits;
+- phlo SDK around table commits;
 - engine/query metadata;
 - catalog/Nessie commits.
 
@@ -1677,7 +1677,7 @@ Include `examples/otel-collector-config.yaml` demonstrating:
 - batching;
 - optional attributes/redaction processor;
 - route/export to chosen local backend and/or observer integration;
-- comments explaining where Phlo-specific normalization occurs.
+- comments explaining where phlo-specific normalization occurs.
 
 Do not make Collector configuration the only supported path for first-party canonical events.
 
@@ -1687,7 +1687,7 @@ Do not make Collector configuration the only supported path for first-party cano
 
 ## 61. Failure isolation
 
-Observability MUST NOT cause a successful Phlo pipeline to fail solely because telemetry export is unavailable.
+Observability MUST NOT cause a successful phlo pipeline to fail solely because telemetry export is unavailable.
 
 Exceptions:
 
@@ -1792,7 +1792,7 @@ Authorization/Cookie headers are always redacted.
 
 Documentation MUST explicitly state:
 
-`phlo-observe` is an operational observability system. It may record decisions such as WAP promotion for visibility, but V1 is not by itself a validated authoritative electronic audit trail for GxP records.
+`phlo-observe` is an operational observability system. It may record decisions such as a checked run going live, for visibility, but V1 is not by itself a validated authoritative electronic audit trail for GxP records.
 
 If regulated workflows later depend on it as a system of record, separate requirements for immutability, identity, validation, retention, review, electronic signatures and change control are required.
 
@@ -1819,7 +1819,7 @@ with observe("demo.work") as evt:
 
 Then show console output.
 
-## 72. Phlo quick start
+## 72. phlo quick start
 
 ```bash
 pip install phlo-observe
@@ -2160,20 +2160,20 @@ Acceptance:
 - critical event survives outage and replays;
 - secret redaction verified at all destinations.
 
-## Phase 5 — Phlo SDK foundation
+## Phase 5 — phlo SDK foundation
 
 Deliverables:
 
 - run/asset/WAP/table contexts;
 - event registry/constants;
-- typed Phlo attributes;
+- typed phlo attributes;
 - service configuration helper;
 - docs/examples.
 
 Acceptance:
 
-- nested Phlo context automatically enriches emitted events;
-- core package remains free of Phlo dependencies.
+- nested phlo context automatically enriches emitted events;
+- core package remains free of phlo dependencies.
 
 ## Phase 6 — first-party integrations
 
@@ -2239,7 +2239,7 @@ Deliverables:
 
 Acceptance:
 
-- fixture representing complete Phlo WAP run yields expected coherent timeline;
+- fixture representing complete phlo WAP run yields expected coherent timeline;
 - mixed Dagster + SDK + dbt events correlate correctly by explicit IDs;
 - ambiguous events remain uncorrelated.
 
@@ -2275,7 +2275,7 @@ run_id=R1
 outcome initially represented by operation lifecycle/external start signal
 ```
 
-Phlo creates WAP branch:
+phlo creates WAP branch:
 
 ```text
 wap.branch.create
@@ -2362,7 +2362,7 @@ Raw Dagster/dbt/source records remain inspectable via linked source metadata for
 
 ## 91. Core compatibility requirement
 
-`observe-core` MUST remain suitable for Keystone without pulling Phlo concepts.
+`observe-core` MUST remain suitable for Keystone without pulling phlo concepts.
 
 A Keystone-style application should be able to write:
 
@@ -2381,7 +2381,7 @@ with bind_context(
         )
 ```
 
-No Phlo SDK should be necessary.
+No phlo SDK should be necessary.
 
 ## 92. Custom enrichers
 
@@ -2462,9 +2462,9 @@ V1 is complete only when all of the following are true.
 - [ ] Critical spool and replay work.
 - [ ] Graceful bounded shutdown works.
 - [ ] Core exposes internal health/drop/spool counters.
-- [ ] No Phlo-specific imports exist in core.
+- [ ] No phlo-specific imports exist in core.
 
-## 96. Phlo SDK
+## 96. phlo SDK
 
 - [ ] Run context implemented.
 - [ ] Asset/partition context implemented.
@@ -2513,8 +2513,8 @@ V1 is complete only when all of the following are true.
 - [ ] Performance targets are measured and results documented.
 - [ ] Quick starts have been executed from a clean environment.
 - [ ] All required docs exist.
-- [ ] Example complete Phlo run produces coherent observer timeline.
-- [ ] Example generic/Keystone-style app uses `observe-core` without Phlo dependencies.
+- [ ] Example complete phlo run produces coherent observer timeline.
+- [ ] Example generic/Keystone-style app uses `observe-core` without phlo dependencies.
 
 ---
 
@@ -2524,7 +2524,7 @@ Unless profiling or a hard technical constraint proves otherwise, V1 should proc
 
 1. **Python first.** Do not introduce Rust merely for anticipated logging performance.
 2. **Wide events are the primary application abstraction.** Do not reduce the project to a structured `logging` wrapper.
-3. **Three components remain separate.** Generic core, Phlo SDK, observer service.
+3. **Three components remain separate.** Generic core, phlo SDK, observer service.
 4. **OpenTelemetry remains an interoperability layer.** Do not rebuild collectors/exporters unnecessarily.
 5. **PostgreSQL is the observer operational store.** The lakehouse must not need to be healthy for observer diagnostics to work.
 6. **Raw external telemetry is preserved alongside normalization.** Do not throw away source-specific evidence.
@@ -2589,7 +2589,7 @@ configure(
 )
 ```
 
-# Appendix B — example Phlo usage
+# Appendix B — example phlo usage
 
 ```python
 from phlo_observe import (
@@ -2636,7 +2636,7 @@ raise ObservedError(
 ```mermaid
 flowchart LR
     subgraph Applications
-        P[Phlo Python]
+        P[phlo Python]
         K[Keystone / generic Python]
     end
 

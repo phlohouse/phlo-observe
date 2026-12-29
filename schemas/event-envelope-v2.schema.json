@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://phlohouse.dev/schemas/event-envelope-v2.schema.json",
-  "title": "Phlo Canonical Event Envelope",
+  "title": "phlo Canonical Event Envelope",
   "description": "Canonical normalized event envelope for phlo-observe schema version 2.x. Extends V1 additively: entities, tags and contract are optional, so every valid V1 envelope remains a valid V2 envelope with schema_version 1.x.",
   "type": "object",
   "required": [

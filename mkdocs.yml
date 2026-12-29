@@ -1,5 +1,5 @@
 site_name: phlo-observe
-site_description: Coherent observability for Phlo and related Python applications
+site_description: Coherent observability for phlo and related Python applications
 repo_url: https://github.com/phlohouse/phlo-observe
 
 theme:

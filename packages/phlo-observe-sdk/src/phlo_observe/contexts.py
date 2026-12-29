@@ -1,4 +1,4 @@
-"""Phlo domain contexts.
+"""phlo domain contexts.
 
 Each helper binds canonical correlation keys (``run_id``, ``asset_key``,
 ``branch``, ``table``, ``snapshot_id``...) plus domain-specific values in

@@ -1,7 +1,7 @@
 """Enricher extension point.
 
 Enrichers mutate the in-flight event *before* redaction and emission. They are
-how integrations (Phlo SDK, a future Keystone package) attach domain context
+how integrations (phlo SDK, a future Keystone package) attach domain context
 without the application passing identifiers to every call.
 """
 

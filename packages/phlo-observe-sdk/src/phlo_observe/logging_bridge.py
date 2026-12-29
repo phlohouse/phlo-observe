@@ -1,4 +1,4 @@
-"""Phlo logging bridge.
+"""phlo logging bridge.
 
 A thin helper over stdlib logging that:
 

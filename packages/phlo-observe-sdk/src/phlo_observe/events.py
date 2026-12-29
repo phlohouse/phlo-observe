@@ -1,4 +1,4 @@
-"""Canonical Phlo event-name registry.
+"""Canonical phlo event-name registry.
 
 Names follow the V1 vocabulary in ``docs/V1_SPEC.md`` §8: lowercase,
 dot-delimited, no embedded IDs, no status suffixes. Import these constants

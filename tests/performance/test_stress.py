@@ -1,4 +1,4 @@
-"""Observer stress tests on realistic Phlo workloads (hardening item 3).
+"""Observer stress tests on realistic phlo workloads (hardening item 3).
 
 Covers sustained and burst ingestion of multi-producer telemetry,
 concurrent producers, many-entity histories, duplicate resends, two

@@ -15,7 +15,7 @@ mode for that run rather than growing unbounded:
 
 An event ends its run when its name is in ``terminal_events`` or ends with
 ``.completed``/``.failed``/``.cancelled``. Applications name their run
-boundaries differently — Phlo's ``pipeline.run`` does not carry a status
+boundaries differently — phlo's ``pipeline.run`` does not carry a status
 suffix — so the terminal set is configurable rather than a fixed suffix
 list; a name the sampler does not recognise as terminal leaves the run
 buffered until an age/size bound flushes it.

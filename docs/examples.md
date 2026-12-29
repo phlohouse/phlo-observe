@@ -6,7 +6,7 @@ at the repository root.
 | Example | What it shows |
 |---|---|
 | `examples/basic-python` | Minimal end-to-end: `configure_phlo`-style setup, `pipeline_run` / `asset_materialize` / `quality_validate` emitted to a local observer |
-| `examples/keystone-style-app` | A generic application using **observe-core only** — no Phlo SDK — emitting a correlated WAP story (branch create → load → validate → promote) |
+| `examples/keystone-style-app` | A generic application using **observe-core only** — no phlo SDK — emitting a correlated WAP story (branch create → load → validate → promote) |
 | `examples/dagster` | Dagster job instrumentation through the SDK helpers |
 | `examples/dbt` | Shipping `run_results.json` to `POST /v1/ingest/dbt/artifacts` |
 | `examples/dlt` | DLT pipeline instrumentation |
