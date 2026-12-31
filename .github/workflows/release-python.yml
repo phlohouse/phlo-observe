@@ -74,7 +74,7 @@ jobs:
 
       - name: Tag merged release PR
         if: steps.check.outputs.mode == 'tag'
-        uses: iamgp/ReleaseX@v1.9.4
+        uses: iamgp/ReleaseX@v1.10.0
         with:
           command: release tag
         env:
@@ -97,7 +97,7 @@ jobs:
 
       - name: Create or update release PRs
         if: steps.check.outputs.mode == 'pr'
-        uses: iamgp/ReleaseX@v1.9.4
+        uses: iamgp/ReleaseX@v1.10.0
         with:
           command: release pr
         env:
