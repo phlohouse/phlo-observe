@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: jdx/mise-action@v2
+      - uses: jdx/mise-action@v5
       - run: uv sync --locked --all-packages
       - run: uv run --no-sync ruff format --check
       - run: uv run --no-sync ruff check
@@ -50,7 +50,7 @@ jobs:
             testpaths: tests/performance
     services:
       postgres:
-        image: postgres:16
+        image: postgres:19
         env:
           POSTGRES_USER: phlo
           POSTGRES_PASSWORD: phlo
@@ -65,7 +65,7 @@ jobs:
       PHLO_OBSERVER_TEST_DATABASE_URL: postgresql+asyncpg://phlo:phlo@localhost:5432/phlo_observer_test
     steps:
       - uses: actions/checkout@v7
-      - uses: jdx/mise-action@v2
+      - uses: jdx/mise-action@v5
       - run: uv sync --locked --all-packages
       - run: uv run --no-sync pytest ${{ matrix.testpaths }} -x -q
 
@@ -75,7 +75,7 @@ jobs:
     needs: quality
     services:
       postgres:
-        image: postgres:16
+        image: postgres:19
         env:
           POSTGRES_USER: phlo
           POSTGRES_PASSWORD: phlo
@@ -90,7 +90,7 @@ jobs:
       PHLO_OBSERVER_TEST_DATABASE_URL: postgresql+asyncpg://phlo:phlo@localhost:5432/phlo_observer_test
     steps:
       - uses: actions/checkout@v7
-      - uses: jdx/mise-action@v2
+      - uses: jdx/mise-action@v5
       - run: uv sync --locked --all-packages
       - run: uv run --no-sync pytest services/phlo-observer/tests -x -q
 
@@ -100,7 +100,7 @@ jobs:
     needs: quality
     steps:
       - uses: actions/checkout@v7
-      - uses: jdx/mise-action@v2
+      - uses: jdx/mise-action@v5
       - run: uv sync --locked --all-packages
       - run: uv build --all-packages --out-dir dist
 
@@ -146,7 +146,7 @@ jobs:
     needs: quality
     steps:
       - uses: actions/checkout@v7
-      - uses: jdx/mise-action@v2
+      - uses: jdx/mise-action@v5
       - run: uv sync --locked --all-packages
       - name: audit locked dependencies
         run: |
