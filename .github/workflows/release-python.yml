@@ -36,7 +36,7 @@ jobs:
           fetch-depth: 0
 
       # relx refreshes uv.lock when it bumps package versions.
-      - uses: jdx/mise-action@v2
+      - uses: jdx/mise-action@v5
 
       - name: Install relx for the pending-release check
         run: |
@@ -135,7 +135,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v7
-      - uses: jdx/mise-action@v2
+      - uses: jdx/mise-action@v5
       - name: Build publishable packages
         run: |
           uv build --package phlo-observe-core --out-dir dist/phlo-observe-core
